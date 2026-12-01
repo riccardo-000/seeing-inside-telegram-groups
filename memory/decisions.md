@@ -716,3 +716,28 @@ Append-only. Format in `memory/README.md`. Newest at the bottom.
   **Conspiracy:** invitations ~0.
   Robustness: every point 2 direction holds in all variants (groups 9× / 49× more messages
   per day; fewer links and media than channels); 5a medians unchanged in sign.
+
+## 2026-12-01 — Point 5c: deep link analysis (reopened scope, supervisor's advice)
+- **Author:** Riccardo (+ Claude Code)
+- **Decision:** After the 12-01 call, Mongardini advised (among other ideas) to analyse links
+  more deeply: are group links more suspicious than channel links, and where do they lead.
+  We start it now as a new point (`src/analyze/links.py`, `scripts/links.py`), both arms:
+  (a) every link in the window (not only invitations), with its poster's voice (channel /
+  admin / user, bots apart): how many links admins post in the group vs the channel posts;
+  (b) a category for every domain (hand lists + **Claude labels the most frequent domains,
+  reviewed by the team**, declared as LLM labels); (c) suspicion signals without opening
+  sites: shortener, brand lookalike, risky TLD, young domain (RDAP lookup of the registry,
+  ok'd), public blocklists downloaded once and used offline (ok'd), throwaway Telegram
+  invite links, bot `?start=` referrals; crypto-scam signals on the crypto arm only, with
+  conspiracy-specific measures (donations / fundraising, alt-tech platforms, state media,
+  shops) on the conspiracy arm; (d) where Telegram links lead (graph of target chats);
+  (e) paired channel vs group (and channel vs admin vs user) comparison as in point 6.
+  **Shorteners are not resolved:** their destination stays unknown (no-click rule).
+- **Why:** Supervisor's advice; reuses existing link extraction (points 2, 5a); no new
+  Python dependencies.
+- **Impact:** New outputs `data/processed/links_*.csv`; domain labels in
+  `src/analyze/link_labels.py` (Claude = annotator; **Riccardo approved all labels on
+  2026-12-01**, LLM + human review, not independent — same status as the 5a domain labels).
+  Blocklists used: MetaMask eth-phishing-detect, ScamSniffer, Polkadot phishing,
+  Phishing.Database (URLhaus hostfile no longer available); manifest with sha256 in
+  `data/interim/links/blocklists_manifest.csv`.

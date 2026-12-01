@@ -43,3 +43,7 @@ venv/
 
 # Office lock files
 ~$*
+
+# Point 5c: downloaded blocklists (large, re-downloadable; manifest is tracked)
+data/interim/links/blocklists/
+data/interim/links/links_raw.csv.gz

@@ -10,6 +10,7 @@ in `data/raw/` (no Telegram) through **`load.py`**, so all points work on the sa
 | `tone.py` | 3 — tone | stub |
 | `content.py` | 4 — group-only content | to write |
 | `invites.py` | 5a — invitations to register (section below) | detector done; hand labels to do |
+| `links.py`, `link_labels.py` | 5c — deep link analysis (section below) | done (domain labels: LLM, to review) |
 | `authors.py` | 6 — three voices (`scripts/voices.py`; roles from `load.py`) | done (no toxicity: that is Simone's, conspiracy only) |
 | `dms.py` | 7 — DMs | to write |
 | `stats.py` | 8 — tests and figures | to write |
@@ -204,3 +205,61 @@ python scripts/invites_results.py   # ~2 min; also runs on partial labels
 
 Outputs: `data/processed/invites_suspicious_chats.csv`, `invites_suspicious_pairs.csv`,
 `invites_quality.json` (agreement, precision, recall).
+
+## Deep link analysis (point 5c, `links.py`)
+
+Decision 2026-12-01 (supervisor's advice): are group links more suspicious than channel
+links, who posts them (channel / admins / users), and where do they lead. Both arms.
+**No site is opened, shorteners are not resolved** (their destination stays unknown).
+
+```bash
+python scripts/links_external.py blocklists   # once: public scam/phishing lists (~25 MB, gitignored)
+python scripts/links_external.py rdap         # once, ~1 h, resumable: registration date per domain
+python scripts/links.py                       # ~1 min (add --fresh to re-extract from the dumps)
+```
+
+**Unit:** one row per (message, target) in `data/interim/links/links_signals.csv.gz`; every
+message in the window except service messages and channel copies. Target = registered web
+domain (as point 2, with truncated-domain repair) or Telegram chat `t.me/<name>`.
+**Poster** (`who`): `channel`, `admin`, `user`, `bot`, `other_channel` (voices of point 6);
+`group` = admin + user.
+
+**Category** (`link_labels.py`): the 300 most frequent crypto and 400 most frequent conspiracy
+domains (95% / 89% of web links) labelled by **Claude Code (LLM)** from name and example URLs,
+without opening sites; to be reviewed by the team. Others = `unlabelled`. Telegram links get
+`tg_chat`, `tg_bot`, `tg_bot_ref` (bot with `?start=`), `tg_private_invite` (`t.me/+…`,
+`joinchat`), `tg_business_dm` (`t.me/m/…`), `tg_folder`, `tg_private_msg`.
+Conspiracy-relevant categories: `news_alt` (alternative / hyperpartisan / conspiracy media),
+`state_media` (RT & co.), `social_alt` / `video_alt` (alt-tech), `donation`, `shop`
+(merch, supplements, affiliate offers), `religious`, `government`, `reference`.
+
+**Signals per link** (no site contacted):
+
+| Column | Meaning |
+|---|---|
+| `label` | crypto only: `suspicious` / `legit` / `unclear` (5a review > explicit > category default: `earn_scheme`, `gambling`, `redirector` = suspicious) |
+| `blocklist` | host (or a parent down to the registered domain) in MetaMask, ScamSniffer, Polkadot or Phishing.Database lists; ignored on shared platforms and big categories |
+| `lookalike` | imitates a crypto brand (brand as a host token, or registered name one edit away), not the brand's own domain |
+| `young` | registered (RDAP) < 180 days before the message |
+| `risky_tld` | TLD among the most abused (weak signal) |
+| `opaque` | shortener or redirector: destination unknown |
+| `private_invite`, `bot_referral` | Telegram private invite link; bot link with a start parameter |
+| `strong` | `blocklist` or `lookalike` or `label = suspicious` |
+| `any_signal` | `strong` or `young` or `risky_tld` or `opaque` or `private_invite` |
+| `tg_dest` | Telegram links: `own_pair`, `study_chat` (another chat of the study), `bot`, `private`, `external` |
+| `channel_also` | target also linked by the pair's channel (or the pair's own chats) |
+
+**Rates** (`links_voices.csv`, per pair × poster): `*_share` = per message (exposure);
+`link_msgs_per_day` = link messages / `window_days` of that side (volume, from `chats.csv`);
+`*_of_links` = per message **with a link** (given a link, how often it is of that kind);
+`young_of_web` per web-link message; `dest_*_of_tg` per Telegram-link message.
+`outside_of_links` is 0 for the channel by construction (only meaningful for admins vs users).
+
+**Paired comparisons** (`links_summary.csv`): `group_channel`, `admin_channel`, `user_admin`;
+per-link measures need ≥ 10 link messages for both posters (5 / 30 as variants); contrasts
+with admins follow point 6 (visible admin list, ≥ 30 admin messages; 10 / 50 as variants).
+Variants also drop the largest group and the group with most `strong` links. Columns:
+`median_a`, `median_b` (posters in contrast order), `median_diff`, 95% bootstrap CI, sign test.
+Pooled shares per poster and category (descriptive, dominated by big groups):
+`links_categories.csv`. Domains and Telegram targets: `links_domains.csv`,
+`links_tg_destinations.csv`.

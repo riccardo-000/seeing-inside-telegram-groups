@@ -1,0 +1,5 @@
+name,url,downloaded_utc,bytes,sha256
+metamask,https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/main/src/config.json,2026-12-01T16:05Z,3600655,6d1dfb54c5bc1921df159c2246704fab95e61015376ab6101ba9ff9eeac5b148
+scamsniffer,https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domains.json,2026-12-01T16:05Z,9288850,b624c299c8c7644ea31863b5751aa039ae5ce5dad414cdf02b85272ea01b87cf
+polkadot,https://raw.githubusercontent.com/polkadot-js/phishing/master/all.json,2026-12-01T16:05Z,1366307,e6dab0ecf95948282d710ead422876cf27a5b4bb46e3e2656ee20eb8cfe4c739
+phishing_database,https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt,2026-12-01T16:05Z,11023128,70c6c2e24e6b3484e7ace27b079723e55937bc1f4cbd98bea38a472ec8e37326
