@@ -13,7 +13,7 @@ in `data/raw/` (no Telegram) through **`load.py`**, so all points work on the sa
 | `links.py`, `link_labels.py` | 5c — deep link analysis (section below) | done (domain labels: LLM, to review) |
 | `style.py` | 6b — admin style, channel vs group; 6c — investor / religious tone (section below) | done |
 | `authors.py` | 6 — three voices (`scripts/voices.py`; roles from `load.py`) | done (no toxicity: that is Simone's, conspiracy only) |
-| `dms.py` | 7 — DMs (`scripts/dms_analysis.py`) | done (sender labels: LLM, to review) |
+| `dms.py` | 7 — DMs (`scripts/dms_analysis.py`) | done (sender labels: LLM, approved by Riccardo) |
 | `stats.py` | 8 — tests and figures | to write |
 
 Outputs go to `data/processed/` (< 100 MB per file). Prepared messages are **not** saved again
@@ -314,7 +314,7 @@ python scripts/dms_analysis.py   # ~20 s → data/processed/dms_senders.csv, dms
 ```
 
 Unit = sender per account. Labels in `data/interim/dms/sender_labels.csv` (Claude Code, from
-the DM text; to review): `bot_service`, `bot_promo`, `impersonation`, `investment`, `opener`,
+the DM text; approved by Riccardo 2026-12-01): `bot_service`, `bot_promo`, `impersonation`, `investment`, `opener`,
 `unclear`, `self_initiated` (left out). Sender ids are matched against the final dumps of
 both arms (admin lists, authors). Timing = minutes from the account's last join event before
 the first DM. Exposure = human senders per member group and per 100 group-days (member

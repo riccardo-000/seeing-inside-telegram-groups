@@ -850,7 +850,9 @@ Append-only. Format in `memory/README.md`. Newest at the bottom.
 ## 2026-12-01 — Point 7 results (DMs, observation closed 2026-12-01)
 - **Author:** Riccardo (+ Claude Code)
 - **Decision:** `src/analyze/dms.py` + `scripts/dms_analysis.py`. Sender types labelled by
-  Claude Code from the DM text (`data/interim/dms/sender_labels.csv`, to be approved);
+  Claude Code from the DM text (`data/interim/dms/sender_labels.csv`); **Riccardo approved
+  all labels on 2026-12-01** (LLM + human review, not independent; the file's `annotator`
+  column still says "to review": superseded by this entry);
   the @SpamBot answer to the team's own account check is `self_initiated` and left out.
   Sender ids re-matched against the final dumps (not the logger's day).
 - **Impact:** **Crypto** (account in 77 groups, 2,668 group-days, 2026-10-18 → 12-01):
