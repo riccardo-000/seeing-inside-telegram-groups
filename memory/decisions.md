@@ -770,3 +770,11 @@ Append-only. Format in `memory/README.md`. Newest at the bottom.
   (YouTube), alt-tech, blogs, religious and reference sites; donations slightly more. Health
   "cure" spam (fenbendazole, eye detox via rebrand.ly / cutt.ly / tinyurl) appears in groups.
   All directions hold in the robustness variants (`links_summary.csv`, column `variant`).
+
+## 2026-12-01 — Supervisor's other ideas: AI-text detection dropped
+- **Author:** Riccardo
+- **Decision:** Of Mongardini's 12-01 suggestions, the check whether admin messages are
+  AI-generated is **dropped**. Still open: admins channel vs group style ("do they let
+  themselves go in the group?") and investor (crypto) / religious (conspiracy) tone.
+- **Why:** AI-text detectors are unreliable on short, multilingual, jargon-heavy messages;
+  no ground truth; local models are heavy and API detectors would send text off the machine.
