@@ -1,0 +1,3 @@
+topic,senders,dms,bot_senders,human_senders,observation_start,observation_end,member_groups,member_group_days,human_per_group,human_per_100_group_days,humans_premium,humans_scam_or_fake_flag,humans_admin_somewhere,humans_author_somewhere,humans_median_min_after_join,humans_within_60min_of_join,label_bot_service,label_bot_promo,label_opener,label_impersonation,label_investment,label_unclear
+conspiracy,6,16,5,1,2026-10-28,2026-12-01,44,1194.6,0.022727272727272728,0.08370953535317209,0,0,0,0,2376.616666666667,0,4,1.0,1,,,
+crypto,11,23,2,9,2026-10-18,2026-12-01,77,2667.9,0.11688311688311688,0.33734105145596327,5,0,0,0,931.8833333333333,4,2,,3,3.0,2.0,1.0

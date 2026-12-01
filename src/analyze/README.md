@@ -13,7 +13,7 @@ in `data/raw/` (no Telegram) through **`load.py`**, so all points work on the sa
 | `links.py`, `link_labels.py` | 5c — deep link analysis (section below) | done (domain labels: LLM, to review) |
 | `style.py` | 6b — admin style, channel vs group; 6c — investor / religious tone (section below) | done |
 | `authors.py` | 6 — three voices (`scripts/voices.py`; roles from `load.py`) | done (no toxicity: that is Simone's, conspiracy only) |
-| `dms.py` | 7 — DMs | to write |
+| `dms.py` | 7 — DMs (`scripts/dms_analysis.py`) | done (sender labels: LLM, to review) |
 | `stats.py` | 8 — tests and figures | to write |
 
 Outputs go to `data/processed/` (< 100 MB per file). Prepared messages are **not** saved again
@@ -306,3 +306,17 @@ religious tone in conspiracy, the other arm being a reference. Sanity check of t
 register against Simone's chat-level topic labels (`shared/Simone/community_topics/`): see
 `memory/decisions.md`. Limits: no
 language detection, no irony, dictionary coverage uneven across languages.
+
+## DMs (point 7, `dms.py`)
+
+```bash
+python scripts/dms_analysis.py   # ~20 s → data/processed/dms_senders.csv, dms_summary.csv
+```
+
+Unit = sender per account. Labels in `data/interim/dms/sender_labels.csv` (Claude Code, from
+the DM text; to review): `bot_service`, `bot_promo`, `impersonation`, `investment`, `opener`,
+`unclear`, `self_initiated` (left out). Sender ids are matched against the final dumps of
+both arms (admin lists, authors). Timing = minutes from the account's last join event before
+the first DM. Exposure = human senders per member group and per 100 group-days (member
+events in `joins.csv` → removal or 2026-12-01). Outputs carry a pseudonymous `sender_ref`,
+no sender id and no text.

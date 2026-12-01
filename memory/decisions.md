@@ -846,3 +846,23 @@ Append-only. Format in `memory/README.md`. Newest at the bottom.
   and users (users > admins, 44/56, p < 0.001). Investor wording in conspiracy is rare
   (channel > admins). Crypto users use slightly more religious words than channels ("God",
   "bless"), very low levels.
+
+## 2026-12-01 — Point 7 results (DMs, observation closed 2026-12-01)
+- **Author:** Riccardo (+ Claude Code)
+- **Decision:** `src/analyze/dms.py` + `scripts/dms_analysis.py`. Sender types labelled by
+  Claude Code from the DM text (`data/interim/dms/sender_labels.csv`, to be approved);
+  the @SpamBot answer to the team's own account check is `self_initiated` and left out.
+  Sender ids re-matched against the final dumps (not the logger's day).
+- **Impact:** **Crypto** (account in 77 groups, 2,668 group-days, 2026-10-18 → 12-01):
+  11 senders, 23 DMs; 2 bots (welcome / CAPTCHA), **9 humans**: 3 impersonation (fake
+  Kyber admins / "Biconomy support" asking about the wallet), 2 investment openers about
+  the same coin (DGAI, 4 weeks apart), 3 bare greetings, 1 group-call link. The 3
+  impersonators and the call link arrived **0–7 minutes after a join** (burst of joins on
+  10-19 incl. kybernetwork; curvefi on 10-29): the fake-admin pattern is triggered by joining.
+  5/9 humans have Telegram Premium; none is flagged scam/fake by Telegram; **none is an admin
+  or an author in any dump** (they watch member lists, do not post). Exposure 0.34 human
+  senders per 100 group-days. **Conspiracy** (44 groups, 1,195 group-days, from 10-28):
+  6 senders, 16 DMs; 5 bots (4 join / CAPTCHA services, 1 group-admin bot that later sent
+  an Amazon-deals promo with a private invite link), **1 human** (bare wave). Exposure
+  0.08 per 100 group-days, ~4× lower than crypto. Limitations as in the plan (one account
+  per arm, different windows, deleted DMs lost, openers ambiguous because we never reply).
