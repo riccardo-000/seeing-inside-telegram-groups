@@ -5,8 +5,9 @@ Compares the writing style of channel posts with the messages admins write in th
 messages are left out; URLs, @mentions, Telegram links and boilerplate lines (signatures and
 footers repeated by the same voice, ``strip_boilerplate``) are removed before measuring.
 Words dropped from the dictionaries after the spot check because they clash with another
-language: "du" (French article), "te" (Dutch preposition), "eu" (EU); "bitchute" is not
-profanity.
+language: "du" (French article), "te" (Dutch preposition), "eu" (EU), "sin" (Spanish
+"without"); "bitchute" is not profanity. Generic words dropped from the investor register
+(support, fund(s), returns, yield, trade, рынок…) and "frequency" from new age (mostly 5G).
 
 Every measure is a dictionary or character pattern, no model. Dictionaries cover the main
 languages of the dataset (EN, RU, DE, IT, ES, FR, PT); typographic measures (emoji,
@@ -68,6 +69,49 @@ HYPE = re.compile(r"(?<!\w)\d{2,5}\s?[xх](?!\w)|" + _rx("""
     parabolic skyrocket* next_big don't_miss dont_miss do_not_miss free_money guaranteed
     100% easy_money huge_gains иксы ракета туземун гарантир* взлет* взлёт* памп*""").pattern,
     re.I)
+# --- registers (point 6c, decision 2026-12-01): investor tone, religious tone, new age ------
+INVESTOR = _rx("""
+    invest invests invested investing investment* investor* portfolio* profit profits profitable
+    roi apy apr dividend* gains market_cap marketcap mcap valuation ath all-time_high
+    buy_the_dip dip bull_run bear_market bull_market entry take_profit stop_loss stoploss tp1
+    tp2 tp3 leverage hodl long_term short_term trading trader traders risk_management diversif*
+    liquidity price_target target_price breakout support_and_resistance support_level
+    resistance_level chart charts
+    инвест* портфел* прибыл* доходност* дивиденд* капитализац* ликвидност* трейд* стоп-лосс
+    тейк-профит плечо плеча холд*
+    investier* rendite anlage* anleger* aktie* depot
+    investire investiment* investitor* rendimento profitto
+    invertir inversi* inversor* rentabilidad ganancias
+    investir investissement* investisseur* rendement""")
+RELIGIOUS = _rx("""
+    god god's gods jesus christ christ's christian* christianity lord bible biblical scripture*
+    gospel* pray prays prayed praying prayer* amen holy sins sinful sinner* satan satanic
+    devil* demon demons demonic heaven* church* faith faithful salvation saviour savior blessed bless
+    blessing* blessings apocalypse prophecy prophecies prophet* antichrist end_times rapture
+    psalm* crucif* resurrection repent* worship* allah quran torah
+    gott gottes jesus christus gebet* beten bibel heilig* sünde* teufel* dämon dämonen himmel kirche*
+    glaube* glauben segen gesegnet apokalypse prophezeiung* antichrist
+    dio gesù cristo preghiera preghiere pregare pregate bibbia satana diavolo demone demoni paradiso
+    inferno chiesa fede benedett* apocalisse profezia profezie anticristo vangelo
+    dios jesús cristo oración oraciones orar biblia pecado* satanás diablo demonio demonios infierno
+    iglesia bendecid* bendito bendición apocalipsis profecía* anticristo evangelio
+    dieu jésus prière prières prier péché* diable démon démons enfer église béni* apocalypse
+    prophétie* antéchrist évangile
+    бог бога богу богом боже божий божье господ* иисус* христ* молитв* молиться молимся библия библии библию библейск*
+    грех* грешн* сатан* дьявол* бесы бесов демон демоны демонов демонич* церк* благослов* аминь апокалипс* пророч*
+    антихрист* евангели*
+    deus jesus oração bíblia pecado satanás diabo igreja abençoad* amém""")
+NEWAGE = _rx("""
+    soul souls spiritual spirituality ascension ascend* 5d vibration*
+    vibrational energy_healing chakra* lightworker* starseed* galactic* consciousness
+    awakened higher_self divine_feminine divine_masculine cosmic universe_is meditation
+    meditate* manifest manifesting manifestation* karma astral reincarnation
+    seele spirituell* bewusstsein* schwingung*
+    anima spirituale coscienza vibrazion* ascensione
+    alma espiritual conciencia vibraci* ascensión
+    âme spirituel* conscience vibration* ascension
+    душа души духовн* сознани* вибрац* вознесени*""")
+
 HYPE_EMOJI = re.compile("[\U0001F680\U0001F48E\U0001F525\U0001F315\U0001F319\U0001F4C8"
                         "\U0001F4B0\U0001F911\U0001F4B8⚡\U0001F4B5\U0001F4B2]")
 URGENCY = _rx("""hurry last_chance limited_time only_today urgent urgently asap immediately
@@ -98,6 +142,7 @@ COUNTS = {  # name → pattern (counted per message)
     "pron1s": None, "pron1p": PRON_1P, "pron2": PRON_2,
     "hype": HYPE, "hype_emoji": HYPE_EMOJI, "urgency": URGENCY,
     "usthem": US_THEM, "alarm": ALARM,
+    "investor": INVESTOR, "religious": RELIGIOUS, "newage": NEWAGE,
 }
 BANDS = (("short", 0, 10), ("medium", 11, 40), ("long", 41, 10**9))
 
@@ -181,7 +226,7 @@ TOPIC_EXTRA = {"crypto": ["hype", "hype_emoji", "urgency"], "conspiracy": ["usth
 
 
 def measures_for(topic: str) -> list[str]:
-    names = BASE + TOPIC_EXTRA[topic]
+    names = BASE + TOPIC_EXTRA[topic] + ["investor", "religious", "newage"]
     return ([f"{n}_per100w" for n in names] + [f"{n}_share" for n in names]
             + ["reply_share", "median_words"])
 

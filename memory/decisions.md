@@ -815,3 +815,34 @@ Append-only. Format in `memory/README.md`. Newest at the bottom.
   admins sit between channel and users (users more slang, profanity and "I"; admins more
   "you" — they address users, support role). Admins answering as the channel
   (`channel_reply`) are too few for a test (9 conspiracy pairs, 2 crypto).
+
+## 2026-12-01 — Point 6c: investor (crypto) and religious (conspiracy) tone, by dictionary
+- **Author:** Riccardo (+ Claude Code)
+- **Decision:** Mongardini's last suggestion is done as three dictionary registers inside
+  `style.py` (same text cleaning, bands, voices and tests as point 6b): `investor`,
+  `religious`, `newage` (spiritual / new age, close to religion in conspiracy chats). Both
+  arms measured; main reading = investor in crypto, religious in conspiracy. Spot check by
+  reading matches removed generic or clashing words (support, fund(s), returns, yield, trade,
+  рынок; Spanish "sin"; demon* → demonstrate, библи* → библиотека; "frequency", mostly 5G).
+  Simone's chat-level topic labels (LLM-assisted) are used only as a sanity check of the
+  religious register, not as ground truth.
+- **Why:** Cheap (pandas), consistent with 6b; no model, no extra hand labelling.
+
+## 2026-12-01 — Point 6c results (investor / religious tone)
+- **Author:** Riccardo (+ Claude Code)
+- **Decision:** Results of `scripts/style.py` (registers per 100 words, band `long100` =
+  messages ≥ 100 characters quoted first; all bands and variants in `style_summary.csv`).
+- **Sanity check:** chats Simone labelled "Religion & Spirituality" as primary topic score
+  ~9× higher on the religious register (median 1.79 vs 0.19 per 100 words; 14 vs 179 chats).
+- **Impact (crypto, investor tone):** the investor register is a **channel** voice: 0.58 per
+  100 words in channel posts vs 0.22 for admins in the group (−0.32, 51/65 pairs, p < 0.001)
+  and 0.39 for users; 22% of long channel posts use it vs 7% of admin messages. In the group
+  users talk "investor" more than admins (+0.09, 54/73, p < 0.001): admins do not carry the
+  pitch into the group (consistent with 6b: support-like, "you"). Holds in every variant.
+- **Impact (conspiracy, religious tone):** religion is **stronger in the group** than in the
+  channel: users +0.07 per 100 words (0.28 vs 0.16, 38/51 pairs, p = 0.001), admins +0.07
+  (33/50, p = 0.03; p ≈ 0.07–0.08 with min admin 10 / 50, so admins: weak). New-age /
+  spiritual wording: admins use less than both the channel (−0.02, 31/43 negative, p = 0.005)
+  and users (users > admins, 44/56, p < 0.001). Investor wording in conspiracy is rare
+  (channel > admins). Crypto users use slightly more religious words than channels ("God",
+  "bless"), very low levels.

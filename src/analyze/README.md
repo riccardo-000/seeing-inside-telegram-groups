@@ -11,7 +11,7 @@ in `data/raw/` (no Telegram) through **`load.py`**, so all points work on the sa
 | `content.py` | 4 — group-only content | to write |
 | `invites.py` | 5a — invitations to register (section below) | detector done; hand labels to do |
 | `links.py`, `link_labels.py` | 5c — deep link analysis (section below) | done (domain labels: LLM, to review) |
-| `style.py` | 6b — admin style, channel vs group (section below) | done |
+| `style.py` | 6b — admin style, channel vs group; 6c — investor / religious tone (section below) | done |
 | `authors.py` | 6 — three voices (`scripts/voices.py`; roles from `load.py`) | done (no toxicity: that is Simone's, conspiracy only) |
 | `dms.py` | 7 — DMs | to write |
 | `stats.py` | 8 — tests and figures | to write |
@@ -289,6 +289,9 @@ that voice's messages in the pair: signatures, footers).
 | `pron1s`, `pron1p`, `pron2` | I / we / you (EN "I" case-sensitive) |
 | `hype`, `hype_emoji`, `urgency` | crypto: 10x, moon, gem, lfg, pump, guaranteed…; 🚀💎🔥…; hurry, last chance… |
 | `usthem`, `alarm` | conspiracy: globalists, elites, deep state, wake up, sheep, plandemic…; breaking, warning… |
+| `investor` | point 6c, investor register: invest*, portfolio, profit, ROI, APY, market cap, entry, take profit, stop loss, leverage, HODL, trading, liquidity, breakout… (EN/RU/DE/IT/ES/FR) |
+| `religious` | point 6c, religious register: God, Jesus, Christ, Lord, Bible, pray*, amen, holy, sins, Satan, devil, demons, heaven, church, faith, blessed, apocalypse, prophecy, Antichrist, end times… (EN/DE/IT/ES/FR/RU/PT) |
+| `newage` | point 6c, spiritual / new-age register: soul, spiritual, ascension, 5D, vibration, chakra, starseed, consciousness, karma… |
 | `reply_share` | share of messages replying to another (0 for the channel by construction) |
 
 `*_per100w` = occurrences per 100 words (pooled over the voice's messages); `*_share` = share
@@ -297,5 +300,9 @@ of messages with ≥ 1 occurrence. **Length bands** (`band`): `all`, `short` (�
 avoid "chat messages are shorter" effects. Paired tests as point 6 (visible admin list,
 ≥ 30 admin messages; inside a band ≥ 10 messages per voice). Variants: `min_admin_10/50`,
 `no_largest_group`. Dictionaries were spot-checked by reading the most frequent matches;
-words clashing with other languages were dropped (see module docstring). Limits: no
+words clashing with other languages were dropped (see module docstring). The three
+registers (point 6c) are measured in both arms; the main reading is investor tone in crypto and
+religious tone in conspiracy, the other arm being a reference. Sanity check of the religious
+register against Simone's chat-level topic labels (`shared/Simone/community_topics/`): see
+`memory/decisions.md`. Limits: no
 language detection, no irony, dictionary coverage uneven across languages.
