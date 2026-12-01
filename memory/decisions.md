@@ -741,3 +741,32 @@ Append-only. Format in `memory/README.md`. Newest at the bottom.
   Blocklists used: MetaMask eth-phishing-detect, ScamSniffer, Polkadot phishing,
   Phishing.Database (URLhaus hostfile no longer available); manifest with sha256 in
   `data/interim/links/blocklists_manifest.csv`.
+
+## 2026-12-01 — Point 5c results (final run, RDAP complete)
+- **Author:** Riccardo (+ Claude Code)
+- **Decision:** Results of `scripts/links.py` with RDAP complete (12,233 domains: 9,014 with a
+  registration date, 2,432 TLDs without RDAP e.g. .de/.at/.ch, 315 not found = mostly dump
+  fragments; 78% of crypto and 87% of conspiracy web links have an age). Medians per pair;
+  "strong" = blocklist or brand look-alike or label suspicious; "any signal" adds young
+  domain (< 180 d), risky TLD, shortener/redirector, private Telegram invite.
+- **Impact (crypto, 98 pairs; admin contrasts 84):** channel posts carry a link 77%, admins in
+  the group 9%, users 0.3% (83/84 pairs admin < channel); in volume admins post as many link
+  messages per day as the channel (0.43 vs 0.73, n.s.), users far fewer. Suspicious links are
+  **concentrated**: pooled, 7.7% of user link messages are "strong" vs 3.7% channel and 3.2%
+  admins, and 19% of user web links go to domains registered < 180 days before (channel 2%,
+  admins 3%), but 86% of strong group links are in one group (cryptolibrarysairdrop), only 25
+  of 98 groups have any, so pair medians are 0 and no paired contrast is significant. Group
+  links point to targets the channel never links: 26% of group link messages (users > admins,
+  p = 0.014). Channels link exchanges and social media; group Telegram links go mostly to
+  trading bots. Casino channels (bcgamewin, atom_casi, game_time_one) carry most strong links
+  on the channel side.
+- **Impact (conspiracy, 97 pairs; admin contrasts 73):** link share channel 49%, group 16%,
+  admins 9%; per day groups post more link messages than channels (5.2 vs 1.2) because of
+  users (users 3.1 vs admins 0.75). Strong (scam) signals ~absent (26 messages). Group links
+  carry more weak signals than channel links (4.9% vs 2.0% of link messages, 54/80 pairs,
+  p = 0.002): private Telegram invites (p < 0.001), shorteners, risky TLDs; Telegram links in
+  the group go more to private chats (13% vs 2%, p = 0.001) and less to the own channel. 52%
+  of group link messages point to targets the channel never links. Groups link more video
+  (YouTube), alt-tech, blogs, religious and reference sites; donations slightly more. Health
+  "cure" spam (fenbendazole, eye detox via rebrand.ly / cutt.ly / tinyurl) appears in groups.
+  All directions hold in the robustness variants (`links_summary.csv`, column `variant`).
