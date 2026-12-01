@@ -11,6 +11,7 @@ in `data/raw/` (no Telegram) through **`load.py`**, so all points work on the sa
 | `content.py` | 4 — group-only content | to write |
 | `invites.py` | 5a — invitations to register (section below) | detector done; hand labels to do |
 | `links.py`, `link_labels.py` | 5c — deep link analysis (section below) | done (domain labels: LLM, to review) |
+| `style.py` | 6b — admin style, channel vs group (section below) | done |
 | `authors.py` | 6 — three voices (`scripts/voices.py`; roles from `load.py`) | done (no toxicity: that is Simone's, conspiracy only) |
 | `dms.py` | 7 — DMs | to write |
 | `stats.py` | 8 — tests and figures | to write |
@@ -263,3 +264,38 @@ Variants also drop the largest group and the group with most `strong` links. Col
 Pooled shares per poster and category (descriptive, dominated by big groups):
 `links_categories.csv`. Domains and Telegram targets: `links_domains.csv`,
 `links_tg_destinations.csv`.
+
+## Admin style, channel vs group (point 6b, `style.py`)
+
+Decision 2026-12-01 (supervisor's advice): do admins "let themselves go" in the group
+compared with the channel posts? Voices of point 6 plus `admin_as_channel` (admins answering
+as the channel, `channel_reply`). Both arms, no model.
+
+```bash
+python scripts/style.py   # ~7 min → data/processed/style_voices.csv, style_summary.csv
+```
+
+**Text measured:** own text only — forwards left out; URLs, @mentions, `t.me` links and
+**boilerplate lines** removed (a line of ≥ 8 characters repeated in ≥ 5 messages and ≥ 5% of
+that voice's messages in the pair: signatures, footers).
+
+| Measure | Pattern |
+|---|---|
+| `emoji`, `exclam`, `question` | emoji characters, `!`, `?` |
+| `caps` | all-capital words of ≥ 3 letters (Latin, Cyrillic) |
+| `elong` | a letter repeated ≥ 3 times ("sooo") |
+| `slang` | lol, lmao, bro, ngl, haha…, лол, ахах… |
+| `profanity` | swear words and insults, EN/RU/DE/IT/ES/FR/PT (stand-in for toxicity per voice) |
+| `pron1s`, `pron1p`, `pron2` | I / we / you (EN "I" case-sensitive) |
+| `hype`, `hype_emoji`, `urgency` | crypto: 10x, moon, gem, lfg, pump, guaranteed…; 🚀💎🔥…; hurry, last chance… |
+| `usthem`, `alarm` | conspiracy: globalists, elites, deep state, wake up, sheep, plandemic…; breaking, warning… |
+| `reply_share` | share of messages replying to another (0 for the channel by construction) |
+
+`*_per100w` = occurrences per 100 words (pooled over the voice's messages); `*_share` = share
+of messages with ≥ 1 occurrence. **Length bands** (`band`): `all`, `short` (≤ 10 words),
+`medium` (11–40), `long` (> 40), `long100` (≥ 100 characters): compare inside a band to
+avoid "chat messages are shorter" effects. Paired tests as point 6 (visible admin list,
+≥ 30 admin messages; inside a band ≥ 10 messages per voice). Variants: `min_admin_10/50`,
+`no_largest_group`. Dictionaries were spot-checked by reading the most frequent matches;
+words clashing with other languages were dropped (see module docstring). Limits: no
+language detection, no irony, dictionary coverage uneven across languages.

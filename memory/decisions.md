@@ -778,3 +778,40 @@ Append-only. Format in `memory/README.md`. Newest at the bottom.
   themselves go in the group?") and investor (crypto) / religious (conspiracy) tone.
 - **Why:** AI-text detectors are unreliable on short, multilingual, jargon-heavy messages;
   no ground truth; local models are heavy and API detectors would send text off the machine.
+
+## 2026-12-01 — Point 6b: admin style, channel vs group (style reopened for admins)
+- **Author:** Riccardo (+ Claude Code)
+- **Decision:** On Mongardini's advice ("do admins let themselves go in the group?") the
+  style measures cut on 2026-11-19 are reopened **only** for the voice comparison of point 6:
+  channel posts vs admin messages in the group (users as reference), both arms. Measures need
+  no model: informality (emoji, !/?, all-caps words, letter repetition, slang/laughter),
+  profanity/insults (**multilingual dictionary instead of toxicity per voice**: Simone's
+  toxicity is per side only), first/second-person pronouns, replies; crypto hype/urgency;
+  conspiracy "us vs them" / alarm wording. Own text only (no forwards, URLs and @mentions
+  removed). Length is controlled by per-100-word densities, length bands and a long-text
+  variant. Dictionaries spot-checked by reading flagged messages (no formal validation,
+  decision of 2026-11-19 stands). Same eligibility and tests as point 6.
+- **Why:** Supervisor's advice; cheap (pandas only); toxicity per voice would need hours.
+- **Impact:** `src/analyze/style.py`, `scripts/style.py`, `data/processed/style_*.csv`.
+
+## 2026-12-01 — Point 6b results (admin style, channel vs group)
+- **Author:** Riccardo (+ Claude Code)
+- **Decision:** Results of `scripts/style.py` after the dictionary spot check (fixes: footer /
+  signature lines removed per voice — e.g. one Italian channel repeated "Risveglio dalla
+  Matrix GeoStorica" under 664 posts; "bitchute", "du", "te", "eu" removed from the
+  dictionaries). Medians of per-pair admin − channel differences, per 100 words; band
+  `long100` (messages ≥ 100 characters, comparable length) quoted first, all bands in
+  `style_summary.csv`. Eligible pairs as point 6 (crypto 75, conspiracy 60 in band `all`;
+  66 / 51 in `long100`).
+- **Impact:** In both arms admins **do "let themselves go"** in the group, even at equal
+  length: more first person (crypto +0.38 per 100 words, 51/62 pairs; conspiracy +0.79,
+  40/51), more second person (+0.66, 46/66; +0.27, 34/51), more slang (p < 0.001 both) and
+  more profanity (conspiracy +0.04, 33/45, p = 0.002; crypto small, p = 0.02); and less
+  broadcast style: fewer all-caps words (crypto −2.6, 53/66; conspiracy −0.7, 39/51), fewer
+  emoji (crypto), fewer hype emoji 🚀💎🔥 (crypto, 48/60), less alarm wording ("breaking",
+  "warning": conspiracy, 36/48). Hype words and "us vs them" wording do not differ. All
+  directions hold with min admin 10 / 50 and without the largest group. Compared with users:
+  conspiracy admins write like users (no difference in profanity, slang, pronouns); crypto
+  admins sit between channel and users (users more slang, profanity and "I"; admins more
+  "you" — they address users, support role). Admins answering as the channel
+  (`channel_reply`) are too few for a test (9 conspiracy pairs, 2 crypto).
