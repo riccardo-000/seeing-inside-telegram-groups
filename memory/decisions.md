@@ -868,3 +868,44 @@ Append-only. Format in `memory/README.md`. Newest at the bottom.
   an Amazon-deals promo with a private invite link), **1 human** (bare wave). Exposure
   0.08 per 100 group-days, ~4× lower than crypto. Limitations as in the plan (one account
   per arm, different windows, deleted DMs lost, openers ambiguous because we never reply).
+
+## 2026-12-05 — Marco's review of 5c / 6b / 6c: fixes and paper wording
+- **Author:** Riccardo (+ Claude Code), after Marco's review of 2026-12-05
+- **Decision (bug, 5c):** a domain registered *after* the message (negative RDAP age:
+  dropped and re-registered later) was counted as `young`. Now `young` = age 0–179 days
+  (`src/analyze/links.py`); 5c rerun. Impact small: 33 link rows, 19 domains (14 crypto,
+  5 conspiracy). `links_domains`, `links_categories`, `links_tg_destinations` unchanged;
+  87 rows of `links_summary.csv` shift slightly, no median changes sign. Conspiracy group −
+  channel "any signal" of link messages +2.21 → **+2.29 pp** (54/80, p = 0.002 unchanged);
+  conspiracy `young_of_web` group − channel p 0.08 → 0.046 (exploratory, not headline).
+  Numbers quoted in the 5c results entry (4.9% vs 2.0%, crypto young 19% / 2% / 3%) unchanged.
+- **Decision (6c kept as is):** Mongardini asked for "investor (crypto) / religious
+  (conspiracy) tone" (entry 2026-12-01), which is what 6c measures. No sentiment / toxicity
+  model is added. In the paper 6c is called **linguistic registers**, not a sentiment or
+  toxicity comparison; the main tests are between voices within each community, not a
+  direct crypto-vs-conspiracy test on a common tone scale.
+- **Decision (headline tests, DRAFT for Marco and Simone):** `scripts/headline_tests.py` →
+  `data/processed/headline_tests.csv`: 22 tests (6b: 6 style measures × 2 arms, admin −
+  channel; 6c: investor crypto admin − channel and user − admin, religious conspiracy admin −
+  channel and user − channel; 5c: any-signal share of link messages and private share of
+  Telegram links group − channel, off-channel targets user − admin, both arms), band
+  `long100` and variant `all`, sign-test p with **Holm** within family and across all 22.
+  Chosen by research question, but **after** seeing results (plan section 8 wanted a list
+  frozen in advance): the paper says so. All other rows of `style_summary` / `links_summary`
+  are exploratory. After Holm (family): no longer < 0.05 = crypto profanity (0.07),
+  conspiracy second person (0.07), conspiracy emoji (0.09), crypto off-channel user − admin
+  (0.055); conspiracy religious admin − channel 0.03 within family but 0.16 across all
+  (admins: weak, as already said).
+- **Paper wording (Marco):** (1) 6b: "group admins write in a more personal, informal style
+  than the corresponding channel posts", **not** "the same people become more informal"
+  (who writes channel posts is unknown); the 100-character band does not equalise length.
+  (2) Medians of 0 (crypto slang, profanity) = unbalanced signs only, not a sizeable
+  increase (`median_zero` column). (3) 5c signals are **risk indicators / flagged links**,
+  not confirmed malicious links; no site visited and no redirect followed (passive rule), so
+  we know the domain / kind of destination, not the final page. (4) Blocklists downloaded
+  2026-12-01 and applied retrospectively: a hit does not show the domain was listed when
+  posted. (5) `outside_of_links` is 0 for channels by construction: compare admins vs
+  users, not group vs channel. (6) Domain labels = LLM labels reviewed by Riccardo, not an
+  independent validation (`src/analyze/README.md` aligned).
+- **Why:** Marco's review (recomputed 8 statistics from the CSVs: all matched) asked for the
+  bug fix, multiple-testing handling and careful wording before the analyses are final.

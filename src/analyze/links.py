@@ -283,7 +283,9 @@ def add_signals(links: pd.DataFrame, lists: dict[str, set[str]], rdap: pd.DataFr
         r = l["target"].map(reg)
         age = (pd.to_datetime(l["date"], utc=True) - r).dt.days
         l["domain_age_days"] = age
-        l["young"] = web & age.notna() & (age < YOUNG_DAYS)
+        # a registration after the message (negative age: domain dropped and re-registered
+        # later) says nothing about the domain at posting time, so it is not "young"
+        l["young"] = web & age.notna() & age.ge(0) & age.lt(YOUNG_DAYS)
     tg = l["kind"] == "telegram"
     l["private_invite"] = tg & (l["tg_type"] == "private_invite")
     l["bot_referral"] = tg & (l["tg_type"] == "bot_ref")

@@ -10,11 +10,11 @@ in `data/raw/` (no Telegram) through **`load.py`**, so all points work on the sa
 | `tone.py` | 3 — tone | stub |
 | `content.py` | 4 — group-only content | to write |
 | `invites.py` | 5a — invitations to register (section below) | detector done; hand labels to do |
-| `links.py`, `link_labels.py` | 5c — deep link analysis (section below) | done (domain labels: LLM, to review) |
+| `links.py`, `link_labels.py` | 5c — deep link analysis (section below) | done (domain labels: LLM, reviewed and approved by Riccardo 2026-12-01) |
 | `style.py` | 6b — admin style, channel vs group; 6c — investor / religious tone (section below) | done |
 | `authors.py` | 6 — three voices (`scripts/voices.py`; roles from `load.py`) | done (no toxicity: that is Simone's, conspiracy only) |
 | `dms.py` | 7 — DMs (`scripts/dms_analysis.py`) | done (sender labels: LLM, approved by Riccardo) |
-| `stats.py` | 8 — tests and figures | to write |
+| `stats.py` | 8 — tests and figures | to write (draft headline tests with Holm: `scripts/headline_tests.py`) |
 
 Outputs go to `data/processed/` (< 100 MB per file). Prepared messages are **not** saved again
 in the repo (they would duplicate the dumps): `load.py` rebuilds them in about a minute.
@@ -212,6 +212,8 @@ Outputs: `data/processed/invites_suspicious_chats.csv`, `invites_suspicious_pair
 Decision 2026-12-01 (supervisor's advice): are group links more suspicious than channel
 links, who posts them (channel / admins / users), and where do they lead. Both arms.
 **No site is opened, shorteners are not resolved** (their destination stays unknown).
+Signals are **risk indicators**, not verified fraud: we know which domain or kind of
+destination a link points to, not the final page or its content.
 
 ```bash
 python scripts/links_external.py blocklists   # once: public scam/phishing lists (~25 MB, gitignored)
@@ -227,7 +229,8 @@ domain (as point 2, with truncated-domain repair) or Telegram chat `t.me/<name>`
 
 **Category** (`link_labels.py`): the 300 most frequent crypto and 400 most frequent conspiracy
 domains (95% / 89% of web links) labelled by **Claude Code (LLM)** from name and example URLs,
-without opening sites; to be reviewed by the team. Others = `unlabelled`. Telegram links get
+without opening sites; reviewed and approved by Riccardo on 2026-12-01 (human review of LLM
+labels, **not** an independent validation). Others = `unlabelled`. Telegram links get
 `tg_chat`, `tg_bot`, `tg_bot_ref` (bot with `?start=`), `tg_private_invite` (`t.me/+…`,
 `joinchat`), `tg_business_dm` (`t.me/m/…`), `tg_folder`, `tg_private_msg`.
 Conspiracy-relevant categories: `news_alt` (alternative / hyperpartisan / conspiracy media),
@@ -239,9 +242,9 @@ Conspiracy-relevant categories: `news_alt` (alternative / hyperpartisan / conspi
 | Column | Meaning |
 |---|---|
 | `label` | crypto only: `suspicious` / `legit` / `unclear` (5a review > explicit > category default: `earn_scheme`, `gambling`, `redirector` = suspicious) |
-| `blocklist` | host (or a parent down to the registered domain) in MetaMask, ScamSniffer, Polkadot or Phishing.Database lists; ignored on shared platforms and big categories |
+| `blocklist` | host (or a parent down to the registered domain) in MetaMask, ScamSniffer, Polkadot or Phishing.Database lists; ignored on shared platforms and big categories. Lists downloaded 2026-12-01 and applied retrospectively: a hit does not mean the domain was listed when the message was posted |
 | `lookalike` | imitates a crypto brand (brand as a host token, or registered name one edit away), not the brand's own domain |
-| `young` | registered (RDAP) < 180 days before the message |
+| `young` | registered (RDAP) 0–179 days before the message (a registration *after* the message = re-registered domain, not young) |
 | `risky_tld` | TLD among the most abused (weak signal) |
 | `opaque` | shortener or redirector: destination unknown |
 | `private_invite`, `bot_referral` | Telegram private invite link; bot link with a start parameter |
