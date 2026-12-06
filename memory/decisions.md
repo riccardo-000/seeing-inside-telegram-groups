@@ -909,3 +909,22 @@ Append-only. Format in `memory/README.md`. Newest at the bottom.
   independent validation (`src/analyze/README.md` aligned).
 - **Why:** Marco's review (recomputed 8 statistics from the CSVs: all matched) asked for the
   bug fix, multiple-testing handling and careful wording before the analyses are final.
+
+## 2026-12-06 — First full draft of the paper on Overleaf
+- **Author:** Riccardo (+ Claude Code)
+- **Decision:** `samplepaper.tex` on Overleaf is now a complete draft (14 pages with the start of
+  the references, limit 16 without), as a base for the team's review and manual rewrite.
+  Structure kept (Problem → Approach → Data → Measures → Results → Related Work → Ethics →
+  Conclusion); "Crypto pilot" framing and Temporal Analysis dropped, results ordered by question.
+  Centerpiece figure = one line per pair, channel → admins → users
+  (`scripts/paper_figure_voices.py`, plain TikZ). `% SRC` comments give the file behind the numbers.
+- **Found while checking numbers:** (1) only 25 of the 98 crypto channels are TGDataset seeds
+  (89 of 97 conspiracy). (2) Conspiracy "any signal" / private-invite result holds for pair
+  medians only: pooled, channels are higher (27.5% vs 12.4%) because of one channel
+  (the_uk_channel, 16,638 private invites). (3) Strong crypto links by admins + users: 21 of 98
+  groups, 87% in one group (the 25 / 86% of 2026-12-01 include bots). (4) The old text said we
+  never joined and never requested access: false (joins, anti-bot buttons, 5 join requests by
+  hand) → stated in Ethics.
+- **Open (red TODOs):** raw data pseudonymisation / deletion before submission; author
+  contributions; AI-use statement (DTU: undeclared AI-written text is plagiarism, L1 slide 26).
+- **Impact:** paper; the 22 headline tests are in Table 3 (still to confirm with Marco and Simone).
