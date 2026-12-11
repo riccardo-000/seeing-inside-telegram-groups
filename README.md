@@ -34,7 +34,7 @@ discussion groups, to be written up as a paper.
 src/
   collect/   channels.py (seed + join), messages.py (dump), dms.py (DM logging)
   analyze/   all analysis code: load.py (data preparation), one module per plan point (see its README)
-  utils/     config.py (.env loading), privacy.py (pseudonymization at ingestion)
+  utils/     config.py (.env loading), privacy.py (pseudonymization design, not used)
 data/
   raw/       collected dumps (shared via this private repo, < 100 MB per file)
   interim/   intermediate files
@@ -74,17 +74,16 @@ be shared or committed.
   groups, no deception to gain access.
 - **No interaction with users.** Nobody is contacted; incoming DMs are logged, not answered.
   Links and attachments in scam messages are not opened.
-- **Data handling (to be finalized).** Collected data is shared among the three team
-  members through this private repository and is never made public. Pseudonymization of
-  user identifiers and redaction of personal data (design in `memory/data-protection.md`)
-  will be applied before any analysis output or quote is published. The paper reports only
-  aggregate results; quoted messages are paraphrased or redacted so they cannot be searched
-  back to an individual.
+- **Data handling.** All collected messages were publicly readable without membership.
+  Raw data (numeric user ids, post signatures, message texts) are kept as collected, without
+  pseudonymization, in this private repository, which only the three team members can
+  access and which is never made public. Agreed with the supervisor (decision 2026-12-11).
+  The paper reports only aggregate results: it names no community and quotes no message.
 - **Minimization.** We collect message text and metadata needed for the research
   questions; no media is downloaded.
 - **Rate limiting.** Collection respects Telegram flood limits and the Telegram ToS.
-- **Retention.** Raw data is deleted at the end of the project unless otherwise agreed
-  with the supervisor.
+- **Retention.** Raw data is deleted at the end of the project (stated in the paper,
+  Section 8.1), unless otherwise agreed with the supervisor.
 
 See also `docs/paper-outline.md` (Ethics section) and `memory/decisions.md`.
 

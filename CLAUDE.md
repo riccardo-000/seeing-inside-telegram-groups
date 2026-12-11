@@ -38,9 +38,11 @@ Stack: Python ≥ 3.11, Telethon, pandas, python-dotenv, tqdm.
    `data/interim/accounts/`. Dumps: only your assigned chats, one file per chat. On FloodWait
    or any restriction: stop, log it (with the account), tell the others.
    Collectors must be resumable and deduplicate by (chat_id, message_id).
-9. **Privacy handling is deferred** to the paper-writing phase (team decision). Collectors
-   may store data as collected for now. `src/utils/privacy.py` and
-   `memory/data-protection.md` hold the design to apply later.
+9. **Raw data stay as collected, in this private repo only** (team decision with the
+   supervisor's agreement, 2026-12-11): no pseudonymization; raw data are deleted at the end
+   of the project. Anything leaving the repo (paper, slides, public code) holds aggregates
+   only: no user ids, no community names in results, no quoted messages.
+   `src/utils/privacy.py` and `memory/data-protection.md` are an unused design.
 
 ## Layout
 

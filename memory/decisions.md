@@ -928,3 +928,16 @@ Append-only. Format in `memory/README.md`. Newest at the bottom.
 - **Open (red TODOs):** raw data pseudonymisation / deletion before submission; author
   contributions; AI-use statement (DTU: undeclared AI-written text is plagiarism, L1 slide 26).
 - **Impact:** paper; the 22 headline tests are in Table 3 (still to confirm with Marco and Simone).
+
+## 2026-12-11 — Raw data: no pseudonymization, private repo, deleted at the end
+- **Author:** Riccardo (+ Claude Code)
+- **Decision:** The pseudonymization deferred on 2026-09-22 is not applied. Raw data (user ids,
+  post signatures, message texts) stay as collected in this private repo, accessible only to
+  the three authors, and are deleted at the end of the project. Mongardini agreed. Anything
+  that leaves the repo (paper, slides, public code) holds aggregates only.
+- **Why:** All messages were publicly readable without membership; the paper contains no user
+  data (checked 2026-12-11: no ids, @handles, t.me links, emails, phone numbers, community
+  names or quoted messages in the Overleaf files).
+- **Impact:** paper Section 8.1 "Personal data" and "Review" rewritten (TODO removed);
+  README Ethics & scope, CLAUDE.md rule 9, `memory/data-protection.md` status aligned.
+  If the data are kept after the project, update README, CLAUDE.md and the paper.

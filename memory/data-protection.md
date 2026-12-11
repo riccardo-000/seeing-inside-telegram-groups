@@ -1,7 +1,8 @@
 # Data protection: how personal data is obfuscated
 
-Status: **deferred** — team decided (2026-09-22) to collect and share data as-is for now
-and apply this design when writing the paper. See decisions.md.
+Status: **not applied** (decision 2026-12-11, with the supervisor's agreement): raw data are
+kept as collected in the private repo and deleted at the end of the project; the paper
+reports aggregates only. The design below was never activated. See decisions.md.
 Code: `src/utils/privacy.py` (skeleton). Supervisor's brief: "Store no personal data";
 "redact personal data at ingestion, report only in aggregate".
 
