@@ -941,3 +941,19 @@ Append-only. Format in `memory/README.md`. Newest at the bottom.
 - **Impact:** paper Section 8.1 "Personal data" and "Review" rewritten (TODO removed);
   README Ethics & scope, CLAUDE.md rule 9, `memory/data-protection.md` status aligned.
   If the data are kept after the project, update README, CLAUDE.md and the paper.
+
+## 2026-12-11 — Paper review: section split, equal contribution, review fixes
+- **Author:** Riccardo (+ Claude Code)
+- **Decision:** Review of the Overleaf draft split by equal pages (~4 each), based on the
+  presentation split: Riccardo 1, 2, 4, Measures "Activity and structure", 6.1, 6.6; Marco
+  Measures (content, invitations, links, style), 6.2, 6.3, 6.4, 9; Simone 3, Measures
+  (toxicity, statistics), 6.5, 7, 8; together abstract, 6.7, credits. Cross-check: Marco reads
+  Riccardo's parts, Riccardo Simone's, Simone Marco's. Author contributions: "equal
+  contribution" (ask Dragoni whether it is enough: the course asks who did what).
+- **Fixes after review of Riccardo's parts (own + zero-context agent):** corpus is **3.62 M
+  distinct messages** (the 3.79 M of `chats.csv` counts the 176,121 channel copies twice);
+  messages posted 30 Jul – 3 Nov, downloaded 28 Oct – 10 Nov; 21 shortened windows = 9 dump
+  stopped, 4 banned (ban also blocks reading), 8 late start; joins 18–29 Oct (crypto) and
+  28 Oct – 10 Nov (conspiracy); 6.6 retitled "Impersonators Write Minutes after Joining".
+  Also: abstract number, 6.4 note on the 73-pair subset, Conclusion sentence on what is new.
+- **Open:** "Use of AI tools" TODO in the credits (all three, last).
